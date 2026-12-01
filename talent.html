@@ -1,0 +1,1293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Discover Talent | Talent Bridge</title>
+<meta name="description" content="Discover emerging talent, explore skills and connect with ambitious professionals through Talent Bridge.">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+  --ocean: #19364A;
+  --midnight: #263D50;
+  --gold: #E7B978;
+  --teal: #80AAA1;
+  --ivory: #FAF7F0;
+  --muted: #71808A;
+  --line: rgba(25,54,74,.13);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ocean);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; }
+
+/* NAVIGATION */
+
+.talent-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  padding: 16px 6%;
+  background: rgba(250,247,240,.96);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--line);
+}
+
+.talent-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ocean);
+  font-size: 21px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.logo-mark {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--ocean);
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: -1px;
+}
+
+.logo-highlight { color: #A77D43; }
+
+.talent-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.talent-nav-links a {
+  color: var(--ocean);
+  font-size: 12px;
+  font-weight: 750;
+  transition: .25s;
+}
+
+.talent-nav-links a:hover,
+.talent-nav-links a.active { color: #A77D43; }
+
+.talent-nav-cta,
+.talent-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 19px;
+  border-radius: 9px;
+  background: var(--ocean);
+  color: white;
+  font-size: 12px;
+  font-weight: 850;
+  transition: .3s;
+}
+
+.talent-nav-cta:hover,
+.talent-primary-btn:hover {
+  background: #31566A;
+  transform: translateY(-3px);
+}
+
+/* HERO */
+
+.talent-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 35px;
+  min-height: 590px;
+  padding: 75px 8%;
+  color: white;
+  background:
+    radial-gradient(circle at 85% 25%,rgba(128,170,161,.25),transparent 30%),
+    radial-gradient(circle at 15% 95%,rgba(231,185,120,.13),transparent 28%),
+    linear-gradient(125deg,#142F42,#263D50 65%,#19364A);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.talent-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .6;
+  background-image:
+    radial-gradient(2px 2px at 15% 20%,white 50%,transparent 100%),
+    radial-gradient(2px 2px at 70% 30%,#E7B978 50%,transparent 100%),
+    radial-gradient(3px 3px at 85% 75%,white 50%,transparent 100%),
+    radial-gradient(2px 2px at 45% 80%,#80AAA1 50%,transparent 100%);
+  background-size: 240px 220px;
+  animation: starMove 18s linear infinite;
+}
+
+@keyframes starMove {
+  to { background-position: 240px 220px; }
+}
+
+.talent-hero-copy { position: relative; z-index: 2; }
+
+.talent-eyebrow {
+  display: inline-block;
+  color: #D9B77D;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  margin-bottom: 18px;
+}
+
+.talent-hero h1 {
+  max-width: 680px;
+  font-size: clamp(43px,5.8vw,72px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  margin: 0 0 22px;
+}
+
+.talent-hero h1 span { color: var(--gold); }
+
+.talent-hero-copy > p {
+  max-width: 560px;
+  color: rgba(255,255,255,.77);
+  font-size: 14px;
+  line-height: 1.95;
+  margin-bottom: 28px;
+}
+
+.talent-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.talent-hero .talent-primary-btn {
+  background: var(--gold);
+  color: var(--ocean);
+}
+
+.talent-hero .talent-primary-btn:hover { background: white; }
+
+.talent-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 19px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 9px;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.talent-secondary-btn:hover {
+  background: rgba(255,255,255,.1);
+  transform: translateY(-3px);
+}
+
+.talent-hero-note {
+  margin-top: 32px;
+  color: rgba(255,255,255,.75);
+  font-size: 12px;
+}
+
+.talent-hero-note span {
+  color: var(--gold);
+  margin-right: 7px;
+}
+
+/* ORBIT VISUAL */
+
+.talent-hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 390px;
+  padding: 20px;
+}
+
+.talent-orbit {
+  width: min(100%,390px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle,rgba(128,170,161,.18),transparent 60%);
+  border: 1px solid rgba(231,185,120,.25);
+  box-shadow:
+    0 0 70px rgba(128,170,161,.12),
+    inset 0 0 55px rgba(231,185,120,.06);
+}
+
+.talent-orbit::before,
+.talent-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(128,170,161,.35);
+  border-radius: 50%;
+  animation: orbitSpin 18s linear infinite;
+}
+
+.talent-orbit::after {
+  inset: 25%;
+  border-color: rgba(231,185,120,.4);
+  animation-direction: reverse;
+  animation-duration: 12s;
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+.talent-center {
+  width: 145px;
+  height: 145px;
+  border-radius: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: linear-gradient(145deg,#315D6C,#19364A 65%,#A77D43);
+  box-shadow: 0 0 55px rgba(128,170,161,.25);
+  transform: rotate(-7deg);
+  z-index: 2;
+}
+
+.talent-center strong {
+  color: white;
+  font-size: 42px;
+  letter-spacing: -3px;
+}
+
+.talent-center span {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 900;
+}
+
+.orbit-label {
+  position: absolute;
+  z-index: 3;
+  padding: 10px 14px;
+  border: 1px solid rgba(231,185,120,.25);
+  background: rgba(25,54,74,.94);
+  backdrop-filter: blur(12px);
+  color: #FAF7F0;
+  border-radius: 13px;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 10px 35px rgba(0,0,0,.2);
+}
+
+.orbit-label.one { top: 14%; left: 0; }
+.orbit-label.two { top: 24%; right: -2%; }
+.orbit-label.three { bottom: 17%; left: 3%; }
+.orbit-label.four { bottom: 12%; right: 0; }
+
+/* SECTION */
+
+.talent-section {
+  padding: 85px 7%;
+}
+
+.talent-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto 35px;
+}
+
+.talent-section-heading h2 {
+  font-size: clamp(30px,4vw,45px);
+  letter-spacing: -1.5px;
+  margin: 0 0 12px;
+}
+
+.talent-section-heading h2 span { color: #A77D43; }
+
+.talent-section-heading p {
+  max-width: 600px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.talent-count {
+  min-width: 125px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  text-align: center;
+}
+
+.talent-count strong {
+  display: block;
+  color: var(--ocean);
+  font-size: 30px;
+}
+
+.talent-count span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* FILTER PANEL */
+
+.talent-search-panel {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: white;
+}
+
+.talent-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.talent-filter-row input,
+.talent-filter-row select {
+  min-width: 0;
+  padding: 14px 15px;
+  border-radius: 10px;
+  color: var(--ocean);
+  background: #F7F7F2;
+  border: 1px solid var(--line);
+  outline: none;
+  font: inherit;
+  font-size: 12px;
+}
+
+.talent-filter-row input:focus,
+.talent-filter-row select:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(128,170,161,.14);
+}
+
+.talent-filter-row input { flex: 1 1 250px; }
+.talent-filter-row select { flex: 0 1 190px; }
+
+.talent-filter-row option { color: var(--ocean); }
+
+/* TALENT CARDS */
+
+.talent-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 22px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.talent-card {
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: white;
+  transition: transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+
+.talent-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(128,170,161,.8);
+  box-shadow: 0 20px 45px rgba(25,54,74,.1);
+}
+
+.talent-card[hidden] { display: none !important; }
+
+.talent-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.talent-card-photo {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: white;
+  background: linear-gradient(135deg,#315D6C,#19364A,#A77D43);
+  border: 1px solid rgba(25,54,74,.1);
+}
+
+.avatar-purple { background: linear-gradient(135deg,#527C82,#19364A); }
+.avatar-cyan { background: linear-gradient(135deg,#80AAA1,#315D6C); }
+.avatar-pink { background: linear-gradient(135deg,#B68A66,#6B5360); }
+.avatar-blue { background: linear-gradient(135deg,#496D91,#263D50); }
+.avatar-orange { background: linear-gradient(135deg,#C18E53,#805B47); }
+.avatar-green { background: linear-gradient(135deg,#5E9681,#315D6C); }
+
+.talent-tag {
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: #EEF3EF;
+  color: #52766D;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+.sample-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #92703F;
+  font-size: 10px;
+  font-weight: 850;
+  margin-bottom: 10px;
+}
+
+.sample-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.talent-card h3 {
+  margin: 0 0 6px;
+  color: var(--ocean);
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.talent-role {
+  margin: 0 0 12px;
+  color: #55766F;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.talent-location {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0;
+}
+
+.talent-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 17px 0 5px;
+}
+
+.talent-skills span {
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 10px;
+  color: #527168;
+  background: #EFF4F0;
+  border: 1px solid rgba(128,170,161,.2);
+}
+
+.talent-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 17px;
+  color: #9A713C;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.talent-profile-link:hover { color: var(--ocean); }
+
+.talent-empty {
+  display: none;
+  max-width: 1200px;
+  margin: 25px auto;
+  padding: 30px;
+  color: var(--muted);
+  text-align: center;
+  background: white;
+  border-radius: 14px;
+}
+
+.talent-disclaimer {
+  max-width: 1200px;
+  margin: 25px auto 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* HOW IT WORKS */
+
+.talent-process {
+  padding: 85px 7%;
+  background: #F0F2EC;
+}
+
+.process-heading {
+  max-width: 680px;
+  text-align: center;
+  margin: 0 auto 42px;
+}
+
+.process-heading h2 {
+  font-size: clamp(29px,4vw,42px);
+  letter-spacing: -1.5px;
+  margin: 0 0 13px;
+}
+
+.process-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.process-card {
+  padding: 27px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  transition: .3s;
+}
+
+.process-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(25,54,74,.08);
+}
+
+.process-number {
+  color: #B68A4C;
+  font-size: 29px;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+.process-card h3 {
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+
+.process-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* COMPANY BANNER */
+
+.talent-cta-banner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  margin: 75px 7%;
+  padding: 50px;
+  border-radius: 20px;
+  overflow: hidden;
+  color: white;
+  background:
+    radial-gradient(circle at 90% 20%,rgba(128,170,161,.25),transparent 30%),
+    linear-gradient(120deg,#19364A,#31566A);
+}
+
+.talent-cta-banner h2 {
+  max-width: 650px;
+  font-size: clamp(28px,4vw,42px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin: 0 0 14px;
+}
+
+.talent-cta-banner p {
+  max-width: 620px;
+  color: rgba(255,255,255,.75);
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.talent-cta-banner .talent-primary-btn {
+  flex-shrink: 0;
+  color: var(--ocean);
+  background: var(--gold);
+}
+
+.talent-cta-banner .talent-primary-btn:hover { background: white; }
+
+/* FOOTER */
+
+.talent-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 30px 7%;
+  background: #142D3F;
+  color: white;
+}
+
+.talent-footer .talent-logo { color: white; }
+
+.talent-footer .logo-mark { background: #31566A; }
+
+.talent-footer > p {
+  color: rgba(255,255,255,.68);
+  font-size: 11px;
+}
+
+.talent-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+}
+
+.talent-footer-links a {
+  color: rgba(255,255,255,.8);
+  font-size: 11px;
+  transition: .25s;
+}
+
+.talent-footer-links a:hover { color: var(--gold); }
+
+.talent-copyright {
+  width: 100%;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+  .talent-nav { flex-wrap: wrap; }
+
+  .talent-nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding: 8px 0;
+    gap: 18px;
+  }
+
+  .talent-nav-links a { white-space: nowrap; }
+
+  .talent-hero {
+    grid-template-columns: 1fr 1fr;
+    padding: 65px 6%;
+  }
+
+  .talent-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:650px) {
+  .talent-nav { padding: 13px 5%; }
+
+  .talent-logo { font-size: 19px; }
+
+  .talent-nav-cta {
+    padding: 11px 12px;
+    font-size: 10px;
+  }
+
+  .talent-hero {
+    grid-template-columns: 1fr;
+    padding: 65px 7% 45px;
+    gap: 5px;
+  }
+
+  .talent-hero h1 { letter-spacing: -2px; }
+
+  .talent-hero-visual {
+    min-height: 310px;
+    padding: 10px;
+  }
+
+  .talent-orbit { width: min(100%,300px); }
+
+  .talent-center {
+    width: 115px;
+    height: 115px;
+    border-radius: 30px;
+  }
+
+  .talent-center strong { font-size: 34px; }
+
+  .orbit-label {
+    font-size: 10px;
+    padding: 8px 10px;
+  }
+
+  .talent-section,
+  .talent-process { padding: 65px 6%; }
+
+  .talent-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .talent-count {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 15px;
+  }
+
+  .talent-count strong { font-size: 23px; }
+
+  .talent-grid,
+  .process-grid { grid-template-columns: 1fr; }
+
+  .talent-filter-row select { flex: 1 1 130px; }
+
+  .talent-cta-banner {
+    margin: 55px 5%;
+    padding: 32px 24px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .talent-footer { padding: 28px 6%; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body class="talent-page">
+
+<!-- NAVIGATION -->
+<nav class="talent-nav">
+  <a href="index.html" class="talent-logo">
+    <span class="logo-mark">TB</span>
+    <span>Talent<span class="logo-highlight">Bridge</span></span>
+  </a>
+
+  <div class="talent-nav-links">
+    <a href="index.html">Home</a>
+    <a href="path.html">Find Your Path</a>
+    <a href="courses.html">Courses</a>
+    <a href="opportunities.html">Opportunities</a>
+    <a href="talent.html" class="active">Talent</a>
+    <a href="companies.html">Companies</a>
+  </div>
+
+  <a href="student-account.html" class="talent-nav-cta">Join Talent Bridge ↗</a>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<header class="talent-hero">
+
+  <div class="talent-hero-copy">
+    <span class="talent-eyebrow">✦ SKILLS HAVE NO BORDERS</span>
+
+    <h1>
+      Where talent meets
+      <span>opportunity.</span>
+    </h1>
+
+    <p>
+      Discover emerging talent, explore practical skills and connect
+      with people who are developing solutions, creating ideas and
+      building the future of work.
+    </p>
+
+    <div class="talent-hero-actions">
+      <a href="#discover-talent" class="talent-primary-btn">
+        Discover Talent ↗
+      </a>
+
+      <a href="companies.html" class="talent-secondary-btn">
+        For Companies
+      </a>
+    </div>
+
+    <div class="talent-hero-note">
+      <span>✦</span> Skills. Potential. Opportunity. Global connections.
+    </div>
+  </div>
+
+  <div class="talent-hero-visual">
+    <div class="talent-orbit">
+
+      <div class="talent-center">
+        <strong>TB</strong>
+        <span>TALENT BRIDGE</span>
+      </div>
+
+      <div class="orbit-label one">✦ Developers</div>
+      <div class="orbit-label two">✧ Designers</div>
+      <div class="orbit-label three">⌘ Creators</div>
+      <div class="orbit-label four">↗ Innovators</div>
+
+    </div>
+  </div>
+
+</header>
+
+<!-- TALENT DISCOVERY -->
+<section class="talent-section" id="discover-talent">
+
+  <div class="talent-section-heading">
+    <div>
+      <span class="talent-eyebrow">EXPLORE THE POSSIBILITIES</span>
+      <h2>Discover emerging <span>talent.</span></h2>
+      <p>
+        Explore illustrative profiles showing the kinds of skills
+        and professional abilities people can showcase on Talent Bridge.
+      </p>
+    </div>
+
+    <div class="talent-count">
+      <strong id="talentCount">08</strong>
+      <span>Example profiles</span>
+    </div>
+  </div>
+
+  <!-- SEARCH AND FILTERS -->
+  <div class="talent-search-panel">
+    <div class="talent-filter-row">
+
+      <input
+        type="search"
+        id="talentSearch"
+        placeholder="⌕ Search skills, names or roles..."
+        aria-label="Search talent profiles"
+      >
+
+      <select id="talentCategory" aria-label="Filter by profession">
+        <option value="all">All categories</option>
+        <option value="development">Development</option>
+        <option value="design">Design</option>
+        <option value="marketing">Marketing</option>
+        <option value="content">Content & Media</option>
+      </select>
+
+      <select id="talentAvailability" aria-label="Filter by availability">
+        <option value="all">All profiles</option>
+        <option value="available">Sample availability</option>
+      </select>
+
+    </div>
+  </div>
+
+  <!-- PROFILE GRID -->
+  <div class="talent-grid" id="talentGrid">
+
+    <article class="talent-card"
+      data-category="development"
+      data-availability="available"
+      data-search="amara okafor frontend developer html css javascript react">
+
+      <div class="talent-card-top">
+        <div class="talent-card-photo avatar-purple">AO</div>
+        <span class="talent-tag">Development</span>
+      </div>
+
+      <span class="sample-label">Illustrative sample</span>
+      <h3>Amara Okafor</h3>
+      <p class="talent-role">Frontend Developer</p>
+      <p class="talent-location">⌖ Lagos, Nigeria</p>
+
+      <div class="talent-skills">
+        <span>HTML & CSS</span>
+        <span>JavaScript</span>
+        <span>React</span>
+      </div>
+
+    </article>
+
+    <article class="talent-card"
+      data-category="design"
+      data-availability="available"
+      data-search="zara adebayo ui ux product designer figma prototyping">
+
+      <div class="talent-card-top">
+        <div class="talent-card-photo avatar-pink">ZA</div>
+        <span class="talent-tag">Design</span>
+      </div>
+
+      <span class="sample-label">Illustrative sample</span>
+      <h3>Zara Adebayo</h3>
+      <p class="talent-role">UI/UX & Product Designer</p>
+      <p class="talent-location">⌖ Abuja, Nigeria</p>
+
+      <div class="talent-skills">
+        <span>Figma</span>
+        <span>UI/UX</span>
+        <span>Prototyping</span>
+      </div>
+
+    </article>
+
+    <article class="talent-card"
+      data-category="development"
+      data-availability="available"
+      data-search="tobi adewale software developer python backend apis databases">
+
+      <div class="talent-card-top">
+        <div class="talent-card-photo avatar-cyan">TA</div>
+        <span class="talent-tag">Development</span>
+      </div>
+
+      <span class="sample-label">Illustrative sample</span>
+      <h3>Tobi Adewale</h3>
+      <p class="talent-role">Software Developer</p>
+      <p class="talent-location">⌖ Ibadan, Nigeria</p>
+
+      <div class="talent-skills">
+        <span>Python</span>
+        <span>APIs</span>
+        <span>Databases</span>
+      </div>
+
+    </article>
+
+    <article class="talent-card"
+      data-category="marketing"
+      data-availability="available"
+      data-search="nana mensah digital marketing strategist seo social media analytics">
+
+      <div class="talent-card-top">
+        <div class="talent-card-photo avatar-orange">NM</div>
+        <span class="talent-tag">Marketing</span>
+      </div>
+
+      <span class="sample-label">Illustrative sample</span>
+      <h3>Nana Mensah</h3>
+      <p class="talent-role">Digital Marketing Strategist</p>
+      <p class="talent-location">⌖ Accra, Ghana</p>
+
+      <div class="talent-skills">
+        <span>SEO</span>
+        <span>Social Media</span>
+        <span>Analytics</span>
+      </div>
+
+    </article>
+
+    <article class="talent-card"
+      data-category="content"
+      data-availability="available"
+      data-search="adaeze obi content writer copywriting storytelling editing">
+
+      <div class="talent-card-top">
+        <div class="talent-card-photo avatar-blue">AO</div>
+        <span class="talent-tag">Content</span>
+      </div>
+
+      <span class="sample-label">Illustrative sample</span>
+      <h3>Adaeze Obi</h3>
+      <p class="talent-role">Content Writer</p>
+      <p class="talent-location">⌖ Enugu, Nigeria</p>
+
+      <div class="talent-skills">
+        <span>Copywriting</span>
+        <span>Storytelling</span>
+        <span>Editing</span>
+      </div>
+
+    </article>
+
+    <article class="talent-card"
+      data-category="content"
+      data-availability="available"
+      data-search="kofi asare video editor video editing motion graphics storytelling">
+
+      <div class="talent-card-top">
+        <div class="talent-card-photo avatar-green">KA</div>
+        <span class="talent-tag">Content & Media</span>
+      </div>
+
+      <span class="sample-label">Illustrative sample</span>
+      <h3>Kofi Asare</h3>
+      <p class="talent-role">Video Editor</p>
+      <p class="talent-location">⌖ Kumasi, Ghana</p>
+
+      <div class="talent-skills">
+        <span>Video Editing</span>
+        <span>Motion Graphics</span>
+        <span>Storytelling</span>
+      </div>
+
+    </article>
+
+    <article class="talent-card"
+      data-category="design"
+      data-availability="available"
+      data-search="chioma eze graphic brand designer branding typography illustration">
+
+      <div class="talent-card-top">
+        <div class="talent-card-photo avatar-pink">CE</div>
+        <span class="talent-tag">Design</span>
+      </div>
+
+      <span class="sample-label">Illustrative sample</span>
+      <h3>Chioma Eze</h3>
+      <p class="talent-role">Graphic & Brand Designer</p>
+      <p class="talent-location">⌖ Port Harcourt, Nigeria</p>
+
+      <div class="talent-skills">
+        <span>Branding</span>
+        <span>Typography</span>
+        <span>Illustration</span>
+      </div>
+
+    </article>
+
+    <article class="talent-card"
+      data-category="marketing"
+      data-availability="available"
+      data-search="kwame boateng growth marketing specialist strategy conversion research analytics">
+
+      <div class="talent-card-top">
+        <div class="talent-card-photo avatar-cyan">KB</div>
+        <span class="talent-tag">Marketing</span>
+      </div>
+
+      <span class="sample-label">Illustrative sample</span>
+      <h3>Kwame Boateng</h3>
+      <p class="talent-role">Growth Marketing Specialist</p>
+      <p class="talent-location">⌖ Accra, Ghana</p>
+
+      <div class="talent-skills">
+        <span>Strategy</span>
+        <span>Conversion</span>
+        <span>Analytics</span>
+      </div>
+
+    </article>
+
+  </div>
+
+  <p class="talent-empty" id="talentEmpty">
+    No matching profiles found. Try another search or category.
+  </p>
+
+  <p class="talent-disclaimer">
+    These profiles are fictional examples created to demonstrate the
+    Talent Bridge talent directory. They are not real candidates,
+    verified members or people currently available for hire.
+  </p>
+
+</section>
+
+<!-- HOW TALENT BRIDGE WORKS -->
+<section class="talent-process">
+
+  <div class="process-heading">
+    <span class="talent-eyebrow">A BRIDGE BETWEEN SKILLS AND OPPORTUNITY</span>
+    <h2>More than a profile. A pathway forward.</h2>
+    <p>
+      Talent Bridge is designed to help people develop their abilities
+      and make those abilities easier for companies to discover.
+    </p>
+  </div>
+
+  <div class="process-grid">
+
+    <article class="process-card">
+      <div class="process-number">01</div>
+      <h3>Build Your Profile</h3>
+      <p>
+        Create a professional profile with your skills, learning progress,
+        experience and areas of interest.
+      </p>
+    </article>
+
+    <article class="process-card">
+      <div class="process-number">02</div>
+      <h3>Showcase Your Work</h3>
+      <p>
+        Add practical projects, portfolio examples and completed work
+        that demonstrate what you can do.
+      </p>
+    </article>
+
+    <article class="process-card">
+      <div class="process-number">03</div>
+      <h3>Connect With Companies</h3>
+      <p>
+        Make your profile discoverable to companies and explore
+        suitable jobs, projects and other opportunities.
+      </p>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- FOR COMPANIES -->
+<section class="talent-cta-banner">
+
+  <div>
+    <span class="talent-eyebrow">FOR COMPANIES & EMPLOYERS</span>
+
+    <h2>Your next great connection could be here.</h2>
+
+    <p>
+      Talent Bridge is building a platform where companies can
+      introduce their businesses, publish opportunities and discover
+      emerging talent across Africa and beyond.
+    </p>
+  </div>
+
+  <a href="companies.html" class="talent-primary-btn">
+    Discover Talent Bridge for Companies ↗
+  </a>
+
+</section>
+
+<!-- STUDENT CTA -->
+<section class="talent-section" style="padding-top:10px;text-align:center;">
+
+  <span class="talent-eyebrow">FOR STUDENTS & EMERGING TALENT</span>
+
+  <h2 style="font-size:clamp(28px,4vw,40px);letter-spacing:-1px;">
+    Your skills deserve to be seen.
+  </h2>
+
+  <p style="max-width:650px;margin:0 auto 25px;color:var(--muted);font-size:13px;line-height:1.9;">
+    Start by discovering your direction, learning useful skills and
+    building projects that demonstrate your abilities.
+  </p>
+
+  <a href="path.html" class="talent-primary-btn">
+    Find Your Path →
+  </a>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="talent-footer">
+
+  <a href="index.html" class="talent-logo">
+    <span class="logo-mark">TB</span>
+    <span>Talent<span class="logo-highlight">Bridge</span></span>
+  </a>
+
+  <p>Connecting African talent to global opportunity.</p>
+
+  <div class="talent-footer-links">
+    <a href="index.html">Home</a>
+    <a href="path.html">Find Your Path</a>
+    <a href="courses.html">Courses</a>
+    <a href="opportunities.html">Opportunities</a>
+    <a href="companies.html">Companies</a>
+  </div>
+
+  <p class="talent-copyright">
+    © 2026 Talent Bridge. All rights reserved.
+  </p>
+
+</footer>
+
+<!-- SEARCH AND FILTER FUNCTIONALITY -->
+<script>
+const talentSearch = document.getElementById("talentSearch");
+const talentCategory = document.getElementById("talentCategory");
+const talentAvailability = document.getElementById("talentAvailability");
+const talentCards = document.querySelectorAll(".talent-card");
+const talentEmpty = document.getElementById("talentEmpty");
+const talentCount = document.getElementById("talentCount");
+
+function filterTalent() {
+  const searchTerm = talentSearch.value.toLowerCase().trim();
+  const selectedCategory = talentCategory.value;
+  const selectedAvailability = talentAvailability.value;
+
+  let visibleCount = 0;
+
+  talentCards.forEach(card => {
+    const searchableText = (
+      card.dataset.search + " " + card.textContent
+    ).toLowerCase();
+
+    const category = card.dataset.category;
+    const availability = card.dataset.availability;
+
+    const matchesSearch = searchableText.includes(searchTerm);
+    const matchesCategory =
+      selectedCategory === "all" || category === selectedCategory;
+    const matchesAvailability =
+      selectedAvailability === "all" ||
+      availability === selectedAvailability;
+
+    const shouldShow =
+      matchesSearch && matchesCategory && matchesAvailability;
+
+    card.hidden = !shouldShow;
+
+    if (shouldShow) visibleCount++;
+  });
+
+  talentEmpty.style.display = visibleCount === 0 ? "block" : "none";
+  talentCount.textContent = String(visibleCount).padStart(2, "0");
+}
+
+talentSearch.addEventListener("input", filterTalent);
+talentCategory.addEventListener("change", filterTalent);
+talentAvailability.addEventListener("change", filterTalent);
+</script>
+
+</body>
+</html>
