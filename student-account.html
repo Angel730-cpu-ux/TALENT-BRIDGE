@@ -1,0 +1,901 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Account | Talent Bridge</title>
+<meta name="description" content="Join Talent Bridge, build your skills and connect with opportunities.">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --ocean: #19364A;
+  --midnight: #263D50;
+  --gold: #E7B978;
+  --teal: #80AAA1;
+  --ivory: #FAF7F0;
+  --muted: #71808A;
+  --line: rgba(25,54,74,.13);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ivory);
+  color: var(--ocean);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* TOP NAVIGATION */
+
+.account-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  border-bottom: 1px solid var(--line);
+  background: rgba(250,247,240,.97);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ocean);
+  font-size: 21px;
+  font-weight: 900;
+  text-decoration: none;
+  text-shadow: none;
+  filter: none;
+  animation: none;
+}
+
+.logo-mark {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  background: var(--ocean);
+  color: var(--gold);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.logo-highlight {
+  color: var(--gold);
+}
+
+.nav-back {
+  color: var(--ocean);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.nav-back:hover {
+  color: #A77D43;
+}
+
+/* MAIN */
+
+.account-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+  padding: 65px 7%;
+}
+
+/* LEFT SIDE */
+
+.account-story {
+  position: relative;
+  padding: 30px 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #9A713C;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  margin-bottom: 20px;
+}
+
+.account-story h1 {
+  max-width: 570px;
+  font-size: clamp(39px,5vw,62px);
+  line-height: 1.1;
+  letter-spacing: -2.5px;
+  margin-bottom: 23px;
+}
+
+.account-story h1 span {
+  color: #A77D43;
+}
+
+.account-story > p {
+  max-width: 470px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.story-points {
+  display: grid;
+  gap: 17px;
+  margin-top: 35px;
+}
+
+.story-point {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.story-icon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #E8EFEB;
+  color: #52766D;
+  border-radius: 11px;
+  font-size: 16px;
+}
+
+.story-point strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.story-point small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* ACCOUNT CARD */
+
+.account-box {
+  width: 100%;
+  max-width: 465px;
+  justify-self: end;
+  padding: 36px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 22px 65px rgba(25,54,74,.09);
+}
+
+.card-heading {
+  margin-bottom: 25px;
+}
+
+.card-heading h2 {
+  font-size: 25px;
+  letter-spacing: -.7px;
+  margin-bottom: 9px;
+}
+
+.card-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* TABS */
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 5px;
+  margin-bottom: 27px;
+  border-radius: 11px;
+  background: #F0F2EC;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 13px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.tabs button.active {
+  background: var(--ocean);
+  color: white;
+  box-shadow: 0 5px 14px rgba(25,54,74,.15);
+}
+
+/* FORMS */
+
+.form-section {
+  display: none;
+}
+
+.form-section.active {
+  display: block;
+  animation: appear .3s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-section h3 {
+  font-size: 19px;
+  margin-bottom: 17px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  color: var(--ocean);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #FAFAF7;
+  color: var(--ocean);
+  font-size: 13px;
+  outline: none;
+  transition: .25s;
+}
+
+input::placeholder {
+  color: #9AA4A6;
+}
+
+input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(128,170,161,.14);
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 75px;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #66847D;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.forgot-row button {
+  border: 0;
+  background: transparent;
+  color: #9A713C;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  margin-top: 23px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--ocean);
+  color: white;
+  font-size: 13px;
+  font-weight: 850;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.submit-btn:hover {
+  background: #31566A;
+  transform: translateY(-2px);
+}
+
+.submit-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* STATUS MESSAGE */
+
+#message {
+  display: none;
+  margin-top: 17px;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+#message.show {
+  display: block;
+}
+
+#message.success {
+  background: #EAF3EC;
+  color: #356A4D;
+}
+
+#message.error {
+  background: #F9ECE8;
+  color: #A34736;
+}
+
+#message.info {
+  background: #EDF2F4;
+  color: var(--ocean);
+}
+
+.card-footer {
+  padding-top: 22px;
+  margin-top: 23px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.card-footer p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.card-footer a {
+  color: #9A713C;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* BOTTOM */
+
+.account-footer {
+  padding: 22px 7%;
+  background: var(--ocean);
+  color: rgba(255,255,255,.75);
+  text-align: center;
+  font-size: 11px;
+}
+
+.account-footer strong {
+  color: var(--gold);
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+  .account-main {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 600px;
+    padding: 45px 6%;
+  }
+
+  .account-story {
+    padding: 5px 0;
+  }
+
+  .account-story h1 {
+    font-size: 43px;
+  }
+
+  .account-box {
+    justify-self: center;
+  }
+}
+
+@media(max-width:500px) {
+  .account-nav {
+    padding: 14px 5%;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .nav-back {
+    font-size: 10px;
+  }
+
+  .account-main {
+    padding: 35px 5%;
+  }
+
+  .account-story h1 {
+    font-size: 38px;
+    letter-spacing: -1.7px;
+  }
+
+  .account-story > p {
+    font-size: 12px;
+  }
+
+  .account-box {
+    padding: 25px 20px;
+    border-radius: 17px;
+  }
+
+  .card-heading h2 {
+    font-size: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="account-nav">
+  <a href="index.html" class="logo">
+    <span class="logo-mark">TB</span>
+    <span>Talent<span class="logo-highlight">Bridge</span></span>
+  </a>
+
+  <a href="index.html" class="nav-back">← Back to Home</a>
+</nav>
+
+<main class="account-main">
+
+  <section class="account-story">
+
+    <span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+
+    <h1>
+      Your potential deserves
+      <span>a platform.</span>
+    </h1>
+
+    <p>
+      Talent Bridge brings learning, practical experience and
+      opportunity together. Start building your skills, showcase
+      your abilities and prepare to connect with the wider world.
+    </p>
+
+    <div class="story-points">
+
+      <div class="story-point">
+        <div class="story-icon">✦</div>
+        <div>
+          <strong>Discover your direction</strong>
+          <small>Explore skills and career pathways.</small>
+        </div>
+      </div>
+
+      <div class="story-point">
+        <div class="story-icon">⌘</div>
+        <div>
+          <strong>Build practical skills</strong>
+          <small>Learn, practise and develop your portfolio.</small>
+        </div>
+      </div>
+
+      <div class="story-point">
+        <div class="story-icon">↗</div>
+        <div>
+          <strong>Explore opportunities</strong>
+          <small>Discover opportunities from companies and organisations.</small>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="account-box">
+
+    <div class="card-heading">
+      <span class="eyebrow">WELCOME TO TALENT BRIDGE</span>
+      <h2>Your journey begins here.</h2>
+      <p>Create your student account or sign in to continue.</p>
+    </div>
+
+    <div class="tabs">
+      <button id="signupTab" class="active" type="button">
+        Create Account
+      </button>
+
+      <button id="loginTab" type="button">
+        Log In
+      </button>
+    </div>
+
+    <!-- SIGN UP -->
+
+    <section id="signupForm" class="form-section active">
+
+      <h3>Create your account</h3>
+
+      <form id="registerForm">
+
+        <label for="fullName">Full Name</label>
+        <input
+          id="fullName"
+          type="text"
+          autocomplete="name"
+          maxlength="120"
+          required
+          placeholder="Enter your full name"
+        >
+
+        <label for="signupEmail">Email Address</label>
+        <input
+          id="signupEmail"
+          type="email"
+          autocomplete="email"
+          required
+          placeholder="Enter your email address"
+        >
+
+        <label for="signupPassword">Create Password</label>
+
+        <div class="password-wrap">
+          <input
+            id="signupPassword"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            required
+            placeholder="At least 8 characters"
+          >
+          <button class="toggle-password" type="button"
+            data-target="signupPassword">Show</button>
+        </div>
+
+        <button class="submit-btn" type="submit">
+          Create Student Account →
+        </button>
+
+      </form>
+
+    </section>
+
+    <!-- LOGIN -->
+
+    <section id="loginForm" class="form-section">
+
+      <h3>Welcome back</h3>
+
+      <form id="studentLoginForm">
+
+        <label for="loginEmail">Email Address</label>
+        <input
+          id="loginEmail"
+          type="email"
+          autocomplete="email"
+          required
+          placeholder="Enter your email address"
+        >
+
+        <label for="loginPassword">Password</label>
+
+        <div class="password-wrap">
+          <input
+            id="loginPassword"
+            type="password"
+            autocomplete="current-password"
+            required
+            placeholder="Enter your password"
+          >
+          <button class="toggle-password" type="button"
+            data-target="loginPassword">Show</button>
+        </div>
+
+        <div class="forgot-row">
+          <button id="forgotPassword" type="button">
+            Forgot password?
+          </button>
+        </div>
+
+        <button class="submit-btn" type="submit">
+          Log In to Talent Bridge →
+        </button>
+
+      </form>
+
+    </section>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <div class="card-footer">
+      <p>
+        By creating an account, you agree to use Talent Bridge
+        responsibly and provide accurate information.
+      </p>
+      <p style="margin-top:12px;">
+        <a href="courses.html">Explore the Learning Academy →</a>
+      </p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="account-footer">
+  © 2026 <strong>Talent Bridge.</strong>
+  Learn. Build. Connect. Earn.
+</footer>
+
+<script>
+/* CURRENT TALENT BRIDGE SUPABASE PROJECT */
+
+const SUPABASE_URL =
+  "https://xkvkaoeheifxcxrvnfvg.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_D1ZEtTKfWBStZFdo7rqYpQ_CaiDxkI3";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+/* ELEMENTS */
+
+const signupTab = document.getElementById("signupTab");
+const loginTab = document.getElementById("loginTab");
+
+const signupForm = document.getElementById("signupForm");
+const loginForm = document.getElementById("loginForm");
+
+const message = document.getElementById("message");
+
+/* MESSAGE DISPLAY */
+
+function showMessage(text, type = "info") {
+  message.textContent = text;
+  message.className = "show " + type;
+}
+
+function clearMessage() {
+  message.textContent = "";
+  message.className = "";
+}
+
+/* TABS */
+
+function showTab(tab) {
+  clearMessage();
+
+  const signup = tab === "signup";
+
+  signupForm.classList.toggle("active", signup);
+  loginForm.classList.toggle("active", !signup);
+
+  signupTab.classList.toggle("active", signup);
+  loginTab.classList.toggle("active", !signup);
+}
+
+signupTab.addEventListener("click", () => showTab("signup"));
+loginTab.addEventListener("click", () => showTab("login"));
+
+/* PASSWORD VISIBILITY */
+
+document.querySelectorAll(".toggle-password").forEach(button => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.target);
+
+    const isPassword = input.type === "password";
+
+    input.type = isPassword ? "text" : "password";
+    button.textContent = isPassword ? "Hide" : "Show";
+  });
+});
+
+/* STUDENT REGISTRATION */
+
+document.getElementById("registerForm")
+.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const button = this.querySelector(".submit-btn");
+
+  const fullName = document.getElementById("fullName")
+    .value.trim();
+
+  const email = document.getElementById("signupEmail")
+    .value.trim();
+
+  const password = document.getElementById("signupPassword")
+    .value;
+
+  if (fullName.length < 2) {
+    showMessage("Please enter your full name.", "error");
+    return;
+  }
+
+  if (password.length < 8) {
+    showMessage("Your password must contain at least 8 characters.", "error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Creating your account...";
+
+  try {
+
+    const { data, error } =
+      await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName
+          },
+          emailRedirectTo: window.location.origin + "/courses.html"
+        }
+      });
+
+    if (error) throw error;
+
+    this.reset();
+
+    if (data.session) {
+      showMessage(
+        "Your account has been created successfully. Welcome to Talent Bridge!",
+        "success"
+      );
+    } else {
+      showMessage(
+        "Your account has been created. Please check your email and confirm your address before logging in.",
+        "success"
+      );
+    }
+
+  } catch (error) {
+
+    showMessage(error.message || "Registration failed. Please try again.", "error");
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Create Student Account →";
+
+  }
+});
+
+/* STUDENT LOGIN */
+
+document.getElementById("studentLoginForm")
+.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const button = this.querySelector(".submit-btn");
+
+  const email = document.getElementById("loginEmail")
+    .value.trim();
+
+  const password = document.getElementById("loginPassword")
+    .value;
+
+  button.disabled = true;
+  button.textContent = "Signing you in...";
+
+  try {
+
+    const { error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    showMessage("Login successful. Welcome back!", "success");
+
+    window.location.href = "courses.html";
+
+  } catch (error) {
+
+    showMessage(error.message || "Login failed. Please check your details.", "error");
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Log In to Talent Bridge →";
+
+  }
+});
+
+/* FORGOT PASSWORD */
+
+document.getElementById("forgotPassword")
+.addEventListener("click", async function() {
+
+  const email = document.getElementById("loginEmail")
+    .value.trim();
+
+  if (!email) {
+    showMessage(
+      "Enter your email address above first, then select Forgot password again.",
+      "info"
+    );
+    document.getElementById("loginEmail").focus();
+    return;
+  }
+
+  const button = this;
+
+  button.disabled = true;
+  button.textContent = "Sending...";
+
+  try {
+
+    const { error } =
+      await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + "/reset-password.html"
+      });
+
+    if (error) throw error;
+
+    showMessage(
+      "If an account exists for this email, a password reset link will be sent. Please check your inbox.",
+      "success"
+    );
+
+  } catch (error) {
+
+    showMessage(error.message || "Unable to request a password reset.", "error");
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Forgot password?";
+
+  }
+});
+</script>
+
+</body>
+</html>
