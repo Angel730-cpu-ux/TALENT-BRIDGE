@@ -1,0 +1,988 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#19364A">
+<title>Talent Bridge | Admin Centre</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --ocean:#19364A;
+  --midnight:#263D50;
+  --gold:#E7B978;
+  --teal:#80AAA1;
+  --ivory:#FAF7F0;
+  --white:#fff;
+  --muted:#a9b9c1;
+  --line:rgba(231,185,120,.19);
+  --panel:#203B4E;
+  --danger:#d88b91;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(128,170,161,.15),transparent 38%),
+    radial-gradient(ellipse at 95% 30%,rgba(231,185,120,.09),transparent 34%),
+    var(--ocean);
+  color:var(--ivory);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.6;
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.screen{min-height:100vh;padding:24px 16px}
+
+.brand{
+  font-size:25px;
+  font-weight:850;
+  letter-spacing:-1px;
+  color:var(--ivory);
+  text-shadow:none!important;
+  filter:none!important;
+  animation:none!important;
+}
+
+.brand span{color:var(--gold)}
+
+.login-wrap{
+  width:100%;
+  max-width:450px;
+  margin:55px auto;
+}
+
+.login-card,.panel,.stat{
+  background:rgba(38,61,80,.91);
+  border:1px solid var(--line);
+  border-radius:21px;
+  box-shadow:0 20px 55px rgba(0,0,0,.15);
+}
+
+.login-card{margin-top:25px;padding:30px}
+
+.eyebrow{
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:11px;
+  font-weight:800;
+}
+
+h1{
+  font-size:clamp(28px,6vw,42px);
+  line-height:1.15;
+  letter-spacing:-1.3px;
+  margin:12px 0;
+}
+
+h2{font-size:19px;margin-bottom:5px}
+.muted{color:var(--muted);font-size:14px}
+
+label{
+  display:block;
+  margin:19px 0 7px;
+  font-size:13px;
+  font-weight:700;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  color:var(--ivory);
+  background:#172F40;
+  border:1px solid rgba(231,185,120,.25);
+  border-radius:12px;
+  outline:none;
+}
+
+input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(231,185,120,.09);
+}
+
+.btn{
+  width:100%;
+  border:0;
+  border-radius:12px;
+  padding:14px 17px;
+  font-weight:850;
+  color:var(--ocean);
+  background:linear-gradient(110deg,var(--gold),#f4d9a8);
+  margin-top:20px;
+  transition:.2s;
+}
+
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled,button:disabled{opacity:.6;cursor:wait}
+
+.secondary-btn{
+  background:transparent;
+  border:1px solid var(--line);
+  color:var(--ivory);
+  border-radius:10px;
+  padding:10px 14px;
+  font-weight:700;
+}
+
+.secondary-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+.action-btn{
+  background:var(--gold);
+  border:0;
+  color:var(--ocean);
+  border-radius:9px;
+  padding:9px 14px;
+  margin:9px 6px 0 0;
+  font-weight:800;
+}
+
+.reject-btn{
+  background:rgba(216,139,145,.12);
+  color:#f0b7bb;
+  border:1px solid rgba(216,139,145,.4);
+  border-radius:9px;
+  padding:9px 14px;
+  margin:9px 6px 0 0;
+  font-weight:800;
+}
+
+.message{
+  margin-top:15px;
+  padding:12px;
+  border-radius:10px;
+  background:rgba(128,170,161,.12);
+  color:#d9ebe5;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.dashboard{width:100%;max-width:1150px;margin:0 auto}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  padding:10px 0 30px;
+  border-bottom:1px solid var(--line);
+}
+
+.welcome{margin:30px 0 25px}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:22px;
+}
+
+.stat{padding:21px;min-width:0}
+.stat-number{
+  font-size:30px;
+  font-weight:850;
+  color:var(--gold);
+  margin-top:7px;
+  overflow-wrap:anywhere;
+}
+
+.panel{padding:23px;margin-bottom:20px;min-width:0}
+
+.panel-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+
+.table-wrap{overflow-x:auto;width:100%}
+
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:650px;
+  text-align:left;
+}
+
+th,td{
+  padding:14px 12px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+th{
+  color:var(--gold);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+td{color:var(--ivory)}
+
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:30px 10px;
+}
+
+.review-card{
+  padding:18px;
+  margin:13px 0;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:rgba(25,54,74,.65);
+  overflow-wrap:anywhere;
+  transition:.2s;
+}
+
+.review-card:hover{
+  border-color:rgba(231,185,120,.5);
+  transform:translateY(-2px);
+}
+
+.review-card h3{font-size:17px;margin-bottom:6px;color:var(--gold)}
+.review-card p{margin-top:7px;font-size:13px}
+
+.status{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:20px;
+  background:rgba(128,170,161,.14);
+  color:var(--teal);
+  font-size:11px;
+  margin-top:9px;
+}
+
+.security-note{
+  border-left:3px solid var(--gold);
+  padding:13px 15px;
+  background:rgba(231,185,120,.07);
+  border-radius:5px 12px 12px 5px;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:20px;
+}
+
+.footer-note{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:25px 0 10px;
+}
+
+@media(max-width:650px){
+  .stats{grid-template-columns:1fr}
+  .stat{padding:17px}
+  .login-wrap{margin-top:30px}
+  .login-card,.panel{padding:18px}
+  .topbar{padding-bottom:20px}
+}
+</style>
+</head>
+
+<body>
+
+<section id="loginScreen" class="screen">
+  <div class="login-wrap">
+    <div class="brand">Talent <span>Bridge.</span></div>
+
+    <div class="login-card">
+      <div class="eyebrow">Private workspace</div>
+      <h1>Welcome back.</h1>
+      <p class="muted">Sign in to manage the Talent Bridge platform.</p>
+
+      <form id="loginForm">
+        <label for="email">Admin email</label>
+        <input id="email" type="email"
+          value="eugeneangel34@gmail.com"
+          autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password"
+          autocomplete="current-password"
+          placeholder="Enter your Supabase password" required>
+
+        <button id="loginBtn" class="btn" type="submit">
+          Sign in to Dashboard
+        </button>
+      </form>
+
+      <div id="loginMessage" class="message hidden"></div>
+
+      <div class="security-note">
+        This is a private administration area. Never share your password
+        or Supabase secret keys.
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="dashboardScreen" class="screen hidden">
+  <div class="dashboard">
+
+    <header class="topbar">
+      <div class="brand">Talent <span>Bridge.</span></div>
+      <button id="logoutBtn" class="secondary-btn">Log out</button>
+    </header>
+
+    <section class="welcome">
+      <div class="eyebrow">Admin control centre</div>
+      <h1>Manage the bridge.</h1>
+      <p class="muted" id="adminLabel">Signed in</p>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <p class="muted">Applications loaded</p>
+        <div id="applicationCount" class="stat-number">—</div>
+      </div>
+      <div class="stat">
+        <p class="muted">Access status</p>
+        <div class="stat-number" style="font-size:21px">Private</div>
+      </div>
+      <div class="stat">
+        <p class="muted">Platform</p>
+        <div class="stat-number" style="font-size:21px">Talent Bridge</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Candidate applications</h2>
+          <p class="muted">Latest submissions from the application form.</p>
+        </div>
+        <button id="refreshBtn" class="secondary-btn">Refresh</button>
+      </div>
+
+      <div id="dataMessage" class="message">Sign in to load applications.</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Full name</th>
+              <th>Email</th>
+              <th>Skills</th>
+            </tr>
+          </thead>
+          <tbody id="applicationsBody">
+            <tr><td colspan="4" class="empty">No applications loaded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Company approvals</h2>
+          <p class="muted">Review company registrations.</p>
+        </div>
+        <button id="companyRefreshBtn" class="secondary-btn">Refresh</button>
+      </div>
+      <div id="companyMessage" class="message">Sign in to review companies.</div>
+      <div id="companiesList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Opportunity reviews</h2>
+          <p class="muted">Review and publish company opportunities.</p>
+        </div>
+        <button id="opportunityRefreshBtn" class="secondary-btn">Refresh</button>
+      </div>
+      <div id="opportunityMessage" class="message">Sign in to review opportunities.</div>
+      <div id="opportunitiesList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Learning Academy — Course Reviews</h2>
+          <p class="muted">Review courses submitted by instructors.</p>
+        </div>
+        <button id="courseRefreshBtn" class="secondary-btn">Refresh</button>
+      </div>
+      <div id="courseMessage" class="message">Sign in to review courses.</div>
+      <div id="coursesList"></div>
+    </section>
+
+    <div class="security-note">
+      Candidate and company information is confidential. Use it only for
+      legitimate platform administration and recruitment purposes.
+    </div>
+
+    <div class="footer-note">Talent Bridge · Learn. Build. Connect. Earn.</div>
+  </div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://xkvkaoeheifxcxrvnfvg.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_D1ZEtTKfWBStZFdo7rqYpQ_CaiDxkI3";
+
+const ADMIN_FUNCTION_URL =
+  SUPABASE_URL + "/functions/v1/Admin-Applications-";
+
+const REVIEW_FUNCTION_URL =
+  SUPABASE_URL + "/functions/v1/Admin-Company-Review-";
+
+const COURSE_REVIEW_FUNCTION_URL =
+  SUPABASE_URL + "/functions/v1/Admin-Course--Review-";
+
+const ADMIN_EMAIL = "eugeneangel34@gmail.com";
+
+let supabaseClient = null;
+
+const loginScreen = document.getElementById("loginScreen");
+const dashboardScreen = document.getElementById("dashboardScreen");
+const loginForm = document.getElementById("loginForm");
+const loginBtn = document.getElementById("loginBtn");
+const loginMessage = document.getElementById("loginMessage");
+const dataMessage = document.getElementById("dataMessage");
+const applicationsBody = document.getElementById("applicationsBody");
+
+function showMessage(element,message){
+  element.textContent = message;
+  element.classList.remove("hidden");
+}
+
+function hideMessage(element){
+  element.textContent = "";
+  element.classList.add("hidden");
+}
+
+function showLogin(){
+  dashboardScreen.classList.add("hidden");
+  loginScreen.classList.remove("hidden");
+}
+
+function showDashboard(user){
+  loginScreen.classList.add("hidden");
+  dashboardScreen.classList.remove("hidden");
+  document.getElementById("adminLabel").textContent =
+    "Signed in as " + user.email;
+}
+
+function showEmpty(message){
+  applicationsBody.replaceChildren();
+  const row = document.createElement("tr");
+  const cell = document.createElement("td");
+  cell.colSpan = 4;
+  cell.className = "empty";
+  cell.textContent = message;
+  row.appendChild(cell);
+  applicationsBody.appendChild(row);
+}
+
+function addCell(row,value){
+  const cell = document.createElement("td");
+  cell.textContent = value == null ? "" : String(value);
+  row.appendChild(cell);
+}
+
+function renderApplications(applications){
+  applicationsBody.replaceChildren();
+  document.getElementById("applicationCount").textContent =
+    String(applications.length);
+
+  if(!applications.length){
+    showEmpty("No applications have been submitted yet.");
+    return;
+  }
+
+  for(const application of applications){
+    const row = document.createElement("tr");
+    const date = application.created_at
+      ? new Date(application.created_at).toLocaleString()
+      : "—";
+
+    addCell(row,date);
+    addCell(row,application.full_name);
+    addCell(row,application.email);
+    addCell(row,application.skills);
+    applicationsBody.appendChild(row);
+  }
+}
+
+async function getSession(){
+  const {data,error} = await supabaseClient.auth.getSession();
+  if(error || !data.session) throw new Error("Please sign in again.");
+  return data.session;
+}
+
+async function loadApplications(){
+  if(!supabaseClient)return;
+
+  showMessage(dataMessage,"Loading applications...");
+  const refresh = document.getElementById("refreshBtn");
+  refresh.disabled = true;
+
+  try{
+    const session = await getSession();
+
+    const response = await fetch(ADMIN_FUNCTION_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "apikey":SUPABASE_PUBLISHABLE_KEY,
+        "Authorization":"Bearer "+session.access_token
+      },
+      body:JSON.stringify({})
+    });
+
+    const result = await response.json().catch(()=>({}));
+
+    if(!response.ok){
+      throw new Error(result.error || "Request failed ("+response.status+").");
+    }
+
+    if(!Array.isArray(result.applications)){
+      throw new Error("Unexpected response from applications function.");
+    }
+
+    renderApplications(result.applications);
+    showMessage(dataMessage,"Applications loaded successfully.");
+
+  }catch(error){
+    showEmpty("Applications could not be loaded.");
+    showMessage(dataMessage,"Error: "+error.message);
+  }finally{
+    refresh.disabled = false;
+  }
+}
+
+async function reviewRequest(action,id){
+  const session = await getSession();
+
+  const response = await fetch(REVIEW_FUNCTION_URL,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "apikey":SUPABASE_PUBLISHABLE_KEY,
+      "Authorization":"Bearer "+session.access_token
+    },
+    body:JSON.stringify({action,id})
+  });
+
+  const result = await response.json().catch(()=>({}));
+
+  if(!response.ok){
+    throw new Error(result.error || "Review request failed ("+response.status+").");
+  }
+
+  return result;
+}
+
+function createButton(label,action,id,isReject=false){
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = isReject ? "reject-btn" : "action-btn";
+  button.textContent = label;
+
+  button.addEventListener("click",async()=>{
+    if(!confirm("Are you sure you want to "+label.toLowerCase()+"?"))return;
+
+    button.disabled = true;
+
+    try{
+      await reviewRequest(action,id);
+      alert("Action completed successfully.");
+      await loadAllReviews();
+    }catch(error){
+      alert(error.message);
+      button.disabled = false;
+    }
+  });
+
+  return button;
+}
+
+async function loadCompanies(){
+  const container = document.getElementById("companiesList");
+  const message = document.getElementById("companyMessage");
+
+  container.replaceChildren();
+  message.textContent = "Loading company registrations...";
+
+  try{
+    const result = await reviewRequest("list_companies");
+
+    if(!Array.isArray(result.companies) || !result.companies.length){
+      message.textContent = "No company registrations yet.";
+      return;
+    }
+
+    for(const company of result.companies){
+      const card = document.createElement("div");
+      card.className = "review-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = company.company_name || "Unnamed company";
+
+      const email = document.createElement("p");
+      email.className = "muted";
+      email.textContent = "Email: "+(company.work_email || "Not provided");
+
+      const industry = document.createElement("p");
+      industry.className = "muted";
+      industry.textContent = "Industry: "+(company.industry || "Not provided");
+
+      const description = document.createElement("p");
+      description.textContent = company.description || "";
+
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent = "Status: "+(company.approval_status || "unknown");
+
+      card.append(heading,email,industry,description,status);
+
+      if(company.website){
+        const website = document.createElement("p");
+        website.textContent = "Website: "+company.website;
+        card.appendChild(website);
+      }
+
+      if(company.approval_status === "pending"){
+        card.append(
+          createButton("Approve","approve_company",company.id),
+          createButton("Reject","reject_company",company.id,true)
+        );
+      }
+
+      container.appendChild(card);
+    }
+
+    message.textContent = "Company registrations loaded.";
+
+  }catch(error){
+    message.textContent = "Could not load companies: "+error.message;
+  }
+}
+
+async function loadOpportunities(){
+  const container = document.getElementById("opportunitiesList");
+  const message = document.getElementById("opportunityMessage");
+
+  container.replaceChildren();
+  message.textContent = "Loading opportunities...";
+
+  try{
+    const result = await reviewRequest("list_opportunities");
+
+    if(!Array.isArray(result.opportunities) || !result.opportunities.length){
+      message.textContent = "No opportunities submitted yet.";
+      return;
+    }
+
+    for(const job of result.opportunities){
+      const card = document.createElement("div");
+      card.className = "review-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = job.title || "Untitled opportunity";
+
+      const company = document.createElement("p");
+      company.className = "muted";
+      company.textContent =
+        "Company: "+(job.companies?.company_name || "Unknown company");
+
+      const type = document.createElement("p");
+      type.className = "muted";
+      type.textContent = "Type: "+(job.opportunity_type || "Not specified");
+
+      const location = document.createElement("p");
+      location.className = "muted";
+      location.textContent = "Location: "+(job.location || "Not specified");
+
+      const description = document.createElement("p");
+      description.textContent = job.description || "";
+
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent = "Status: "+(job.status || "unknown");
+
+      card.append(heading,company,type,location,description,status);
+
+      if(job.application_url){
+        const link = document.createElement("p");
+        link.textContent = "Application link: "+job.application_url;
+        card.appendChild(link);
+      }
+
+      if(job.status === "pending"){
+        card.appendChild(
+          createButton("Publish","publish_opportunity",job.id)
+        );
+      }
+
+      if(job.status === "published"){
+        card.appendChild(
+          createButton("Close opportunity","close_opportunity",job.id,true)
+        );
+      }
+
+      container.appendChild(card);
+    }
+
+    message.textContent = "Opportunity submissions loaded.";
+
+  }catch(error){
+    message.textContent = "Could not load opportunities: "+error.message;
+  }
+}
+
+async function courseReviewRequest(action,courseId=null){
+  const session = await getSession();
+
+  const response = await fetch(COURSE_REVIEW_FUNCTION_URL,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "apikey":SUPABASE_PUBLISHABLE_KEY,
+      "Authorization":"Bearer "+session.access_token
+    },
+    body:JSON.stringify({action,course_id:courseId})
+  });
+
+  const result = await response.json().catch(()=>({}));
+
+  if(!response.ok){
+    throw new Error(result.error || "Course review failed ("+response.status+").");
+  }
+
+  return result;
+}
+
+function createCourseButton(label,action,courseId,isReject=false){
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = isReject ? "reject-btn" : "action-btn";
+  button.textContent = label;
+
+  button.addEventListener("click",async()=>{
+    if(!confirm("Are you sure you want to "+label.toLowerCase()+" this course?"))return;
+
+    button.disabled = true;
+
+    try{
+      await courseReviewRequest(action,courseId);
+      alert("Course successfully updated.");
+      await loadCourses();
+    }catch(error){
+      alert(error.message);
+      button.disabled = false;
+    }
+  });
+
+  return button;
+}
+
+async function loadCourses(){
+  const container = document.getElementById("coursesList");
+  const message = document.getElementById("courseMessage");
+
+  container.replaceChildren();
+  message.textContent = "Loading submitted courses...";
+
+  try{
+    const result = await courseReviewRequest("list_courses");
+
+    if(!Array.isArray(result.courses) || !result.courses.length){
+      message.textContent = "No courses submitted yet.";
+      return;
+    }
+
+    for(const course of result.courses){
+      const card = document.createElement("div");
+      card.className = "review-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = course.title || "Untitled course";
+
+      const instructor = document.createElement("p");
+      instructor.className = "muted";
+      instructor.textContent = "Instructor: "+(course.instructor_name || "Unknown");
+
+      const category = document.createElement("p");
+      category.className = "muted";
+      category.textContent = "Category: "+(course.category || "Not specified");
+
+      const description = document.createElement("p");
+      description.textContent = course.description || "No description provided.";
+
+      const price = document.createElement("p");
+      price.className = "muted";
+      price.textContent =
+        "Course type: "+(course.course_type || "Unknown")+
+        " | Price: ₦"+Number(course.price || 0).toLocaleString("en-NG");
+
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent = "Status: "+(course.status || "unknown");
+
+      card.append(heading,instructor,category,description,price,status);
+
+      if(course.status === "pending"){
+        card.append(
+          createCourseButton("Approve","approve_course",course.id),
+          createCourseButton("Reject","reject_course",course.id,true)
+        );
+      }
+
+      if(course.status === "approved"){
+        card.append(
+          createCourseButton("Publish","publish_course",course.id),
+          createCourseButton("Reject","reject_course",course.id,true)
+        );
+      }
+
+      container.appendChild(card);
+    }
+
+    message.textContent = "Course submissions loaded successfully.";
+
+  }catch(error){
+    message.textContent = "Could not load courses: "+error.message;
+  }
+}
+
+async function loadAllReviews(){
+  await loadCompanies();
+  await loadOpportunities();
+  await loadCourses();
+}
+
+async function startDashboard(){
+  const {data,error} = await supabaseClient.auth.getSession();
+  const session = data?.session;
+
+  if(error || !session){
+    showLogin();
+    return;
+  }
+
+  if(
+    !session.user.email ||
+    session.user.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()
+  ){
+    await supabaseClient.auth.signOut();
+    showLogin();
+    showMessage(loginMessage,"This account is not authorised.");
+    return;
+  }
+
+  showDashboard(session.user);
+  await loadApplications();
+  await loadAllReviews();
+}
+
+async function initialise(){
+  if(!window.supabase){
+    showMessage(loginMessage,"Login library did not load. Check your internet and reload.");
+    return;
+  }
+
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY,
+    {
+      auth:{
+        persistSession:true,
+        autoRefreshToken:true,
+        detectSessionInUrl:true
+      }
+    }
+  );
+
+  await startDashboard();
+
+  supabaseClient.auth.onAuthStateChange((event,session)=>{
+    if(event === "SIGNED_OUT"){
+      showLogin();
+    }else if(event === "SIGNED_IN" && session){
+      setTimeout(()=>startDashboard(),0);
+    }
+  });
+}
+
+loginForm.addEventListener("submit",async(event)=>{
+  event.preventDefault();
+
+  if(!supabaseClient){
+    showMessage(loginMessage,"Please wait for the page to load.");
+    return;
+  }
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if(email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()){
+    showMessage(loginMessage,"This email is not authorised.");
+    return;
+  }
+
+  loginBtn.disabled = true;
+  loginBtn.textContent = "Signing in...";
+  hideMessage(loginMessage);
+
+  try{
+    const {data,error} = await supabaseClient.auth.signInWithPassword({
+      email,password
+    });
+
+    if(error)throw error;
+
+    if(!data.user || data.user.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()){
+      await supabaseClient.auth.signOut();
+      throw new Error("This account is not authorised.");
+    }
+
+    showDashboard(data.user);
+    await loadApplications();
+    await loadAllReviews();
+    document.getElementById("password").value = "";
+
+  }catch(error){
+    showMessage(loginMessage,error.message || "Sign-in failed.");
+  }finally{
+    loginBtn.disabled = false;
+    loginBtn.textContent = "Sign in to Dashboard";
+  }
+});
+
+document.getElementById("refreshBtn").addEventListener("click",loadApplications);
+document.getElementById("companyRefreshBtn").addEventListener("click",loadCompanies);
+document.getElementById("opportunityRefreshBtn").addEventListener("click",loadOpportunities);
+document.getElementById("courseRefreshBtn").addEventListener("click",loadCourses);
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+  if(supabaseClient)await supabaseClient.auth.signOut();
+
+  showLogin();
+  showEmpty("No applications loaded yet.");
+  document.getElementById("applicationCount").textContent = "—";
+  showMessage(loginMessage,"You have logged out.");
+});
+
+initialise();
+</script>
+
+</body>
+</html>
